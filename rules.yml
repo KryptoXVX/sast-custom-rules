@@ -1,0 +1,15 @@
+
+rules:
+- id: dangerous_untar
+  patterns:
+    - pattern: $UNTAR(...)
+    - metavariable-regex:
+        metavariable: $UNTAR
+        regex: untar_\w*
+    - pattern-inside: |
+        include Gitlab::ImportExport::CommandLineUtil
+        
+        ...
+  message: Gitlab::ImportExport::CommandLineUtil.$UNTAR method used, verify if a symlink attack is possible
+  languages: [ruby]
+  severity: WARNING
