@@ -1,6 +1,6 @@
-
+# Rule IDs should start with the `glappsec_` prefix
 rules:
-- id: dangerous_untar
+- id: glappsec_dangerous_untar
   patterns:
     - pattern: $UNTAR(...)
     - metavariable-regex:
