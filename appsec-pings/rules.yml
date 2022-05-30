@@ -13,3 +13,8 @@ rules:
   message: Gitlab::ImportExport::CommandLineUtil.$UNTAR method used, verify if a symlink attack is possible
   languages: [ruby]
   severity: WARNING
+  metadata:
+    references:
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/349524
+      - https://gitlab.com/gitlab-org/gitlab-foss/-/issues/23822
+    category: security
