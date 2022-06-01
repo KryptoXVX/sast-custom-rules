@@ -37,5 +37,9 @@ rules:
   languages:
     - javascript
     - typescript
+  metadata:
+    references:
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
+    category: security
   message: Make sure to escape $PARAM before using it in a template string.
   severity: WARNING
