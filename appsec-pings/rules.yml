@@ -10,7 +10,7 @@ rules:
         include Gitlab::ImportExport::CommandLineUtil
         
         ...
-  message: Gitlab::ImportExport::CommandLineUtil.$UNTAR method used, verify if a symlink attack is possible
+  message: "`Gitlab::ImportExport::CommandLineUtil.$UNTAR` method used, verify if a symlink attack is possible"
   languages: [ruby]
   severity: WARNING
   metadata:
@@ -41,5 +41,5 @@ rules:
     references:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
     category: security
-  message: Make sure to escape $PARAM before using it in a template string.
+  message: Make sure to escape `$PARAM` before using it in a template string
   severity: WARNING
