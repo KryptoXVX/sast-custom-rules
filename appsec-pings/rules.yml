@@ -18,3 +18,28 @@ rules:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/349524
       - https://gitlab.com/gitlab-org/gitlab-foss/-/issues/23822
     category: security
+- id: glappsec_dangerous_string_interpolation
+  mode: taint
+  pattern-sanitizers:
+    - pattern-either:
+      - pattern: escape(...)
+      - pattern: sanitize(...)
+      - pattern: $JQUERY.attr('...', ...)
+  pattern-sinks:
+    - pattern-regex: '`.*</?\w+.*`'
+  pattern-sources:
+    - pattern-either:
+      - patterns:
+          - pattern-either:
+            - pattern-inside: function ... (..., $PARAM, ...) { ... }
+            - pattern-inside: function ... ({..., $PARAM, ...}) { ... }
+          - pattern: $PARAM
+  languages:
+    - javascript
+    - typescript
+  metadata:
+    references:
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
+    category: security
+  message: Make sure to escape $PARAM before using it in a template string.
+  severity: WARNING
