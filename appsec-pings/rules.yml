@@ -26,7 +26,40 @@ rules:
       - pattern: sanitize(...)
       - pattern: $JQUERY.attr('...', ...)
   pattern-sinks:
-    - pattern-regex: '`.*</?\w+.*`'
+    - patterns:
+      - pattern: $SINK
+      - pattern: "`...${$SINK}...`"
+      - pattern-inside: "`$HTML${...}...`"
+      - metavariable-regex:
+          metavariable: $HTML
+          regex: ^\s*<
+      - metavariable-pattern:
+          metavariable: $SINK
+          patterns:
+            - pattern-not-regex: |
+                (?x)(
+                    # sink ends with...
+                    .*
+                    (
+                        [Uu]rl # URL variables create a lot of noise
+                      |
+                        [Pp]ath # Same with paths
+                      |
+                        [_\.]id # IDs are numeric
+                      |
+                        [a-z]Id # Same as above with camelCase
+                    )
+                  |
+                    # or sink starts with...
+                    (
+                        is[A-Z_] # a isSomething or is_something variable is boolean
+                      |
+                        sprintf\( # i18n
+                      |
+                        [A-Z]{2,} # Constant
+                    )
+                    .*
+                )
   pattern-sources:
     - pattern-either:
       - patterns:
@@ -40,6 +73,7 @@ rules:
   metadata:
     references:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/364164
     category: security
-  message: Make sure to escape `$PARAM` before using it in a template string
+  message: "Make sure to escape `$SINK` (coming from parameter `$PARAM`) before using it in a template string."
   severity: WARNING
