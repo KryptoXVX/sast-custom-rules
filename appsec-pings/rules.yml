@@ -72,6 +72,7 @@ rules:
     - typescript
   metadata:
     references:
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/345657
       - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
       - https://gitlab.com/gitlab-org/gitlab/-/issues/364164
     category: security
