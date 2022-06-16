@@ -76,5 +76,5 @@ rules:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
       - https://gitlab.com/gitlab-org/gitlab/-/issues/364164
     category: security
-  message: "Make sure to escape `$SINK` (coming from parameter `$PARAM`) before using it in a template string."
+  message: "Verify if `$SINK` (coming from parameter `$PARAM`) needs to be escaped before being used in a template string"
   severity: WARNING
