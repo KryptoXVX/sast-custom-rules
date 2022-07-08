@@ -1,0 +1,20 @@
+rules:
+- id: "gosec.G402-1"
+  patterns:
+  - pattern-either:
+    - pattern: |
+        tls.Config{..., CipherSuites: []$SLICE{..., $CIPHERS, ...}, ...}
+    - pattern: |
+        tls.CipherSuite{..., ID: $CIPHERS, ...}
+  - metavariable-regex:
+      metavariable: "$CIPHERS"
+      regex: "tls\\.(?!TLS_AES_256_GCM_SHA384|TLS_AES_128_GCM_SHA256|TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384|TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384|TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256|TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)"
+  message: "Usage of a cryptographically insecure cipher suite has been detected.
+    It is recommended that alternative ciphers be used instead.
+    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers\n"
+  metadata:
+    cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+    owasp: "A6:2021: Vulnerable and Outdated Components"
+  severity: "WARNING"
+  languages:
+    - "go"
