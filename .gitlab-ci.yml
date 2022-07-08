@@ -1,0 +1,25 @@
+stages:
+  - verify
+  - test
+
+unique-rule-id:
+  stage: verify
+  image: ruby:3-alpine
+  before_script:
+    - gem install yaml
+  script:
+    - ci/unique_ids.rb
+
+yamllint-quality:
+  image: python:3
+  stage: verify
+  before_script:
+    - pip3 install yamllint
+  script:
+    - yamllint .
+
+test-semgrep:
+  stage: test
+  image: returntocorp/semgrep
+  script:
+    - semgrep scan --config . . --test
