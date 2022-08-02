@@ -12,7 +12,7 @@ rules:
         ...
   message: "`Gitlab::ImportExport::CommandLineUtil.$UNTAR` method used, verify if a symlink attack is possible"
   languages: [ruby]
-  severity: WARNING
+  severity: ERROR
   metadata:
     references:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/349524
@@ -77,4 +77,4 @@ rules:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/364164
     category: security
   message: "Verify if `$SINK` (coming from parameter `$PARAM`) is user-controlled and needs to be escaped before being used in a template string to avoid XSS."
-  severity: WARNING
+  severity: ERROR
