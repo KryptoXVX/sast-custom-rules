@@ -14,6 +14,8 @@ rules:
   languages: [ruby]
   severity: ERROR
   metadata:
+    # https://gitlab.com/gitlab-org/gitlab/-/issues/371399#note_1125343804
+    cve: CVE-b26b63bb8cb9d52c09689cb6cb313f00
     references:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/349524
       - https://gitlab.com/gitlab-org/gitlab-foss/-/issues/23822
@@ -71,6 +73,8 @@ rules:
     - javascript
     - typescript
   metadata:
+    # https://gitlab.com/gitlab-org/gitlab/-/issues/371399#note_1125343804
+    cve: CVE-ea3b7a7a503dc304b07b83024dfb008c
     references:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/345657
       - https://gitlab.com/gitlab-org/gitlab/-/issues/363293
