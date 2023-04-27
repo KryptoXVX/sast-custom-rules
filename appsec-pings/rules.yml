@@ -61,6 +61,11 @@ rules:
                         [A-Z]{2,} # Constant
                     )
                     .*
+                  |
+                    # `'foo' in bar` format
+                    (
+                        ('[^']+'|"[^"]+")\sin\s[a-zA-Z_.]+
+                    )
                 )
   pattern-sources:
     - pattern-either:
