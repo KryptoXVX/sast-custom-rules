@@ -1,0 +1,41 @@
+rules:
+- id: "insecure-ciphers"
+  patterns:
+  - pattern: $MODULE.$METHOD(...)
+  - pattern-either:
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: :TLSv1_1,  ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: :TLSv1, ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: "TLSv1_1",  ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: "TLSv1", ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: $CIPHERS, ...)
+  - pattern-not-inside: |
+        ...
+        require 'spec_helper'
+        ...
+  - pattern-inside: |
+        def $FUNC(...)
+        ...
+        end
+  - metavariable-regex:
+      metavariable: $METHOD
+      regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
+  - metavariable-regex:
+      metavariable: $CIPHERS
+      regex: ECDHE-(?!ECDSA-AES128-GCM-SHA256|RSA-AES128-GCM-SHA256|ECDSA-AES256-GCM-SHA384|RSA-AES256-GCM-SHA384)
+  - metavariable-regex:
+      metavariable: $MODULE
+      regex: ^((?!Gitlab::HTTP)|Net::HTTP(::Get|::Post)?|HTTParty)$
+  message: "Usage of a cryptographically insecure cipher suite has been detected.
+    It is recommended that alternative ciphers be used instead.
+    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers\n"
+  metadata:
+    cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+    owasp: "A6:2021: Vulnerable and Outdated Components"
+  severity: "WARNING"
+  languages:
+    - "ruby"
