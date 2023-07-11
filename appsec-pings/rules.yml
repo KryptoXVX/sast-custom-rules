@@ -1,10 +1,42 @@
 # Rule IDs should start with the `glappsec_` prefix
 rules:
-  - id: glappsec_rubocop_disable_gitlabsecurity
-    languages:
-      - generic
-    pattern: |
-        # rubocop:disable GitlabSecurity
-    message: Disabled rubocop security rule, AppSec review is recommended
-    severity: WARNING
-
+- id: glappsec_rubocop_disable_gitlabsecurity
+  languages:
+    - generic
+  pattern: |
+      # rubocop:disable GitlabSecurity
+  message: Disabled rubocop security rule, AppSec review is recommended
+  severity: WARNING
+- id: glappsec_dangerous_html_safe
+  patterns:
+    - pattern: $VAR.html_safe
+    - pattern-not: $SANITIZER.sanitize(...).html_safe
+    - pattern-not-inside: |
+        $VAR = $SANITIZER.sanitize(...)
+        ...
+        $VAR.html_safe
+    - pattern-not: |
+        '...'.html_safe
+    - pattern-not: |
+        s_('...').html_safe
+    - pattern-not: |
+        _('...').html_safe
+    - pattern-not: |
+        n_('...').html_safe
+    - pattern-not: |
+        html_escape_once(...).html_safe
+    - pattern-not: |
+        generate_link('...', url).html_safe
+    - pattern-not: |
+        generate_link(_('...'), url).html_safe
+  message: "`html_safe` usage is risky and frequently leads to XSS. Please review carefully to make sure that no unsanitized user input can reach $VAR."
+  languages: [ruby]
+  severity: WARNING
+  metadata:
+    references:
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/33668
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/35096
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/254710
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/299143
+      - https://gitlab.com/gitlab-org/gitlab/-/issues/409346
+    category: security
