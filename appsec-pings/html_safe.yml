@@ -21,6 +21,10 @@ rules:
           generate_link('...', url).html_safe
       - pattern-not: |
           generate_link(_('...'), url).html_safe
+      - pattern-not: |
+          link_to(...).html_safe
+      - pattern-not: |
+          content_tag(...).html_safe
       - pattern-not-regex: '"(?=.*#{[A-Z0-9_]+})(?!.*#{[a-z0-9_]+}).*(?<!\\)"' # This matches strings with only #{INTERPOLATED_CONSTANTS} and excludes them
     message: "`html_safe` usage is risky and frequently leads to XSS. Please review carefully to make sure that no unsanitized user input can reach $VAR."
     languages: [ruby]
@@ -33,4 +37,3 @@ rules:
         - https://gitlab.com/gitlab-org/gitlab/-/issues/299143
         - https://gitlab.com/gitlab-org/gitlab/-/issues/409346
       category: security
-
