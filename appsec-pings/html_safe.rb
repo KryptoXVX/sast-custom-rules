@@ -40,3 +40,9 @@ generate_link('hard coded string with no user input', url).html_safe
 
 # ok: glappsec_dangerous_html_safe
 generate_link(_('translation of hard coded string with no user input'), url).html_safe
+
+# ok: glappsec_dangerous_html_safe
+link_to(merge_request.to_reference, merge_request_url(merge_request), style: "font-weight: 600;color:#3777b0;text-decoration:none").html_safe
+      
+# ok: glappsec_dangerous_html_safe
+content_tag(:img, nil, height: "24", src: 'avatar_icon_for_user(reviewer, 24, only_path: false)', style: "border-radius:12px;margin:-7px 0 -7px 3px;", width: "24", alt: "Avatar", class: "avatar").html_safe
