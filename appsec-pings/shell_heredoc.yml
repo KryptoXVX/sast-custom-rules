@@ -1,0 +1,37 @@
+# this will catch any block regardless of if there's dangerous interpolation in it
+# if it is noisy we can do another iteration but this pattern is rare
+rules:
+  - id: glappsec_shell_heredoc
+    pattern-either:
+      - pattern: |
+            <<~SH
+                ...
+            SH
+      - pattern: |
+            <<-SH
+                ...
+            SH
+      - pattern: |
+            <<~SHELL
+                ...
+            SHELL
+      - pattern: |
+            <<-SHELL
+                ...
+            SHELL
+      - pattern: |
+            <<~BASH
+                ...
+            BASH
+      - pattern: |
+            <<-BASH
+                ...
+            BASH
+    message: "We appear to be using string interpolation in a string that will be used as a shell command. Verify that the variables are sanitized. If you're not using interpolation, you can start your heredoc with `<<~'SH'` or `<<-'SH'`."
+    languages: [ruby]
+    severity: WARNING
+    metadata:
+      references:
+        - hhttps://gitlab.com/gitlab-org/gitlab/-/merge_requests/105783#note_1379966520
+        - https://gitlab.com/gitlab-org/gitlab/-/issues/409921
+      category: security
