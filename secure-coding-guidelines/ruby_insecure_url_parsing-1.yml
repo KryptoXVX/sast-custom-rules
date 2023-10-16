@@ -1,4 +1,5 @@
-- id: insecure-url-parsing-1
+rules:
+  - id: insecure-url-parsing-1
     mode: taint
     pattern-sources:
       - patterns:
@@ -18,13 +19,8 @@
               regex: ^(Addressable::URI|URI)$
       - pattern: params
     pattern-sinks:
-      - pattern: $MODULE.$METHOD(...)
-      - metavariable-regex:
-          metavariable: $METHOD
-          regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
-      - metavariable-regex:
-          metavariable: $MODULE
-          regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
+      - pattern: Net::HTTP::Get(...)
+      - pattern: Net::HTTP::Post(...)
     message: Detected HTTP request after insecure parsing of URL.
     metadata:
       cwe:
