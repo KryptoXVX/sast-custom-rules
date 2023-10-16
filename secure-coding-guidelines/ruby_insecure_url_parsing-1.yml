@@ -24,7 +24,7 @@
           regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
       - metavariable-regex:
           metavariable: $MODULE
-          regex: ^((?!Gitlab::HTTP)|Net::HTTP(::Get|::Post)?|HTTParty)$
+          regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
     message: Detected HTTP request after insecure parsing of URL.
     metadata:
       cwe:
