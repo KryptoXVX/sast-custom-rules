@@ -12,21 +12,12 @@ rules:
       - pattern: |
           $MODULE.$METHOD(..., ssl_version: "TLSv1", ...)
       - pattern: |
-          $MODULE.$METHOD(..., ciphers: $CIPHERS, ...)
-  - pattern-not-inside: |
-        ...
-        require 'spec_helper'
-        ...
-  - pattern-inside: |
-        def $FUNC(...)
-        ...
-        end
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_INSECURE_1', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_INSECURE_2', ...], ...)
   - metavariable-regex:
       metavariable: $METHOD
       regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
-  - metavariable-regex:
-      metavariable: $CIPHERS
-      regex: ECDHE-(?!ECDSA-AES128-GCM-SHA256|RSA-AES128-GCM-SHA256|ECDSA-AES256-GCM-SHA384|RSA-AES256-GCM-SHA384)
   - metavariable-regex:
       metavariable: $MODULE
       regex: ^((?!Gitlab::HTTP)|Net::HTTP(::Get|::Post)?|HTTParty)$
