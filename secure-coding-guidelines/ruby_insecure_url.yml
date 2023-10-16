@@ -18,7 +18,7 @@ rules:
           def $FUNC(...)
           ...
           end
-    message: Insecure construction of URL detected. This might lead to SSRF attacks. Please use Gitlab::UrlBlocker instead.
+    message: Insecure usage of Gitlab::UrlBlocker detected. Please ensure you are using the correct arguments that do not allow for SSRF attacks.
     metadata:
       cwe:
         - "CWE-918: Server-Side Request Forgery (SSRF)"
