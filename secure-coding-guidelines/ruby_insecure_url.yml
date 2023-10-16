@@ -2,7 +2,6 @@ rules:
   - id: insecure-url-construction
     patterns:
       - pattern-either:
-        - pattern: Gitlab::UrlBlocker.validate!(...)
         - pattern: |
               Gitlab::UrlBlocker.validate!(..., allow_localhost: true, dns_rebind_protection: false, ...)
         - pattern: |
