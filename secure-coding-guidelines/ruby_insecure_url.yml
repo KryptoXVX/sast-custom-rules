@@ -1,23 +1,15 @@
 rules:
   - id: insecure-url-construction
-    patterns:
+    pattern-either:
+      - patterns:
+        - pattern: Gitlab::UrlBlocker.validate!(...)
+        - pattern-not: |
+              Gitlab::UrlBlocker.validate!(..., schemes: [...], ...)
       - pattern-either:
         - pattern: |
-              Gitlab::UrlBlocker.validate!(..., allow_localhost: true, dns_rebind_protection: false, ...)
+            Gitlab::UrlBlocker.validate!(..., allow_localhost: true, ...)
         - pattern: |
-              Gitlab::UrlBlocker.validate!(..., allow_localhost: true, ...)
-        - pattern: |
-              Gitlab::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)
-      - pattern-not: |
-            Gitlab::UrlBlocker.validate!(..., schemes: [...], ...)
-      - pattern-not-inside: |
-          ...
-          require 'spec_helper'
-          ...
-      - pattern-inside: |
-          def $FUNC(...)
-          ...
-          end
+            Gitlab::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)
     message: Insecure usage of Gitlab::UrlBlocker detected. Please ensure you are using the correct arguments that do not allow for SSRF attacks.
     metadata:
       cwe:
