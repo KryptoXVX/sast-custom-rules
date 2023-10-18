@@ -1,0 +1,25 @@
+rules:
+  - id: unsafe-http-library-usage
+    pattern-either:
+      - patterns:
+        - pattern: $MODULE.$METHOD(...)
+        - metavariable-regex:
+            metavariable: $METHOD
+            regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
+        - metavariable-regex:
+            metavariable: $MODULE
+            regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
+      - pattern: Net::HTTP::$X(...)
+    message: Usage of net/http or HTTParty detected. Consider using Gitlab::HTTP to make outbound HTTP requests.
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery (SSRF)"
+      owasp:
+        - A10:2021 - Server-Side Request Forgery (SSRF)
+      category: security
+      technology:
+        - ruby
+        - rails
+    severity: WARNING
+    languages:
+      - ruby
