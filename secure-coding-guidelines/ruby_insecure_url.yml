@@ -1,0 +1,25 @@
+rules:
+  - id: insecure-url-construction
+    pattern-either:
+      - patterns:
+        - pattern: Gitlab::UrlBlocker.validate!(...)
+        - pattern-not: |
+              Gitlab::UrlBlocker.validate!(..., schemes: [...], ...)
+      - pattern-either:
+        - pattern: |
+            Gitlab::UrlBlocker.validate!(..., allow_localhost: true, ...)
+        - pattern: |
+            Gitlab::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)
+    message: Insecure usage of Gitlab::UrlBlocker detected. Please ensure you are using the correct arguments that do not allow for SSRF attacks.
+    metadata:
+      cwe:
+        - "CWE-918: Server-Side Request Forgery (SSRF)"
+      owasp:
+        - A10:2021 - Server-Side Request Forgery (SSRF)
+      category: security
+      technology:
+        - ruby
+        - rails
+    severity: WARNING
+    languages:
+      - ruby
