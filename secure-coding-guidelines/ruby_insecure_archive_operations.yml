@@ -1,0 +1,43 @@
+rules:
+  - id: insecure-archive-operation
+    mode: taint
+    pattern-sources:
+      - patterns:
+        - pattern: Gem::Package::TarReader.new(...)
+        - pattern-not-inside: |
+            ...
+            require 'spec_helper'
+            ...
+    pattern-propagators:
+      - pattern: |
+          $S.each do |$E|
+          ...
+          end
+        from: $S
+        to: $E
+    pattern-sinks:
+      - patterns:
+        - pattern-inside: 
+            File.open(...) do |$X|
+              ...
+            end
+        - pattern: $X.write($SINK)
+        - focus-metavariable: $SINK
+      - patterns:
+        - pattern-inside: |
+            File.open(...) do |$X|
+              ...
+            end
+        - pattern-not-inside: |
+            next if $SINK.symlink?
+            ...
+        - pattern: $SINK.read
+        - focus-metavariable: $SINK
+    message: |
+      "Insecure archive operation detected.
+      Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#utilities-for-safely-working-with-archive-files\n"
+    metadata:
+      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+    severity: "ERROR"
+    languages:
+      - "ruby"
