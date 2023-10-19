@@ -1,0 +1,44 @@
+rules:
+- id: "insecure-ciphers"
+  patterns:
+  - pattern: $MODULE.$METHOD(...)
+  - pattern-either:
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: :TLSv1_1,  ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: :TLSv1, ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: "TLSv1_1",  ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ssl_version: "TLSv1", ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_RSA_WITH_RC4_128_SHA', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_RSA_WITH_3DES_EDE_CBC_SHA', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_RSA_WITH_AES_128_CBC_SHA256', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_ECDHE_ECDSA_WITH_RC4_128_SHA', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_ECDHE_RSA_WITH_RC4_128_SHA', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256', ...], ...)
+      - pattern: |
+          $MODULE.$METHOD(..., ciphers: [..., 'TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256', ...], ...)
+  - metavariable-regex:
+      metavariable: $METHOD
+      regex: ^(head|get|post|put|delete|connect|start|try_get|perform_request|get_response|new)$
+  - metavariable-regex:
+      metavariable: $MODULE
+      regex: ^((?!Gitlab::HTTP)|Net::HTTP(::Get|::Post)?|HTTParty)$
+  message: "Usage of a cryptographically insecure cipher suite has been detected.
+    It is recommended that alternative ciphers be used instead.
+    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers\n"
+  metadata:
+    cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+    owasp: "A6:2021: Vulnerable and Outdated Components"
+  severity: "WARNING"
+  languages:
+    - "ruby"
