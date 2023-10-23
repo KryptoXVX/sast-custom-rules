@@ -15,3 +15,7 @@ If the finding was indeed a true positive, the bot will remove the comment once 
 ### I have feedback, where do I give it?
 
 Open an issue in this project and ping `@gitlab-com/gl-security/appsec`. Be aware that this is a public project so please open a confidential issue if you're going to discuss about existing vulnerabilities.
+
+### How to add new rules?
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md)
