@@ -16,6 +16,8 @@ rules:
           - pattern: |
               Oj.object_load(...)
           - pattern: |
+              YAML.load_file(...)
+          - pattern: |
               Oj.load($X)
     message: Checks for unsafe deserialization. Objects in Ruby can be serialized
       into strings, then later loaded from strings. However, uses of load and
