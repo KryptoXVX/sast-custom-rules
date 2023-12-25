@@ -8,9 +8,9 @@ rules:
   message: Disabled rubocop security rule, AppSec review is recommended
   severity: WARNING
 - id: glappsec_eslint-disable-next-line-no-unsanitized-property_disable_gitlabsecurity
-    languages:
-      - generic
-    pattern: |
-        # eslint-disable-next-line no-unsanitized/property
-    message: Disabled ESLint security rule, AppSec review is recommended
-    severity: WARNING
+  languages:
+    - generic
+  pattern: |
+      # eslint-disable-next-line no-unsanitized/property
+  message: Disabled ESLint security rule, AppSec review is recommended
+  severity: WARNING
