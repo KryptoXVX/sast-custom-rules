@@ -1,12 +1,5 @@
 # Rule IDs should start with the `glappsec_` prefix
 rules:
-- id: glappsec_rubocop_disable_gitlabsecurity
-  languages:
-    - generic
-  pattern: |
-      # rubocop:disable GitlabSecurity
-  message: Disabled rubocop security rule, AppSec review is recommended
-  severity: WARNING
 - id: glappsec_eslint-disable-next-line-no-unsanitized-property_disable_gitlabsecurity
   languages:
     - generic

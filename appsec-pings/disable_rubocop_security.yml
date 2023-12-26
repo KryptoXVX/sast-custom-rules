@@ -1,0 +1,8 @@
+rules:
+- id: glappsec_rubocop_disable_gitlabsecurity
+  languages:
+    - generic
+  pattern: |
+      # rubocop:disable GitlabSecurity
+  message: Disabled rubocop security rule, AppSec review is recommended
+  severity: WARNING
