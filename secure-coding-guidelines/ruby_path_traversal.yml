@@ -17,13 +17,19 @@ rules:
         from: $S
         to: $E
     pattern-sanitizers:
-      - pattern: Gitlab::PathTraversal.check_path_traversal!(...)
+      - pattern-either:
+        - pattern: |
+            Gitlab::PathTraversal.check_path_traversal!(...)
+            ...
+        - pattern: |
+            Gitlab::PathTraversal.check_allowed_absolute_path!(...)
+            ...
     pattern-sinks:
       - pattern: File.open(...)
       - pattern: File.read(...)
       - pattern: File.write(...)
     message: |
-      "Potential path traversal detected. Please make sure that file paths are properly sanitized before performing operations on these files.
+      "Potential path traversal detected. Please make sure that file paths are properly sanitized before performing operations on these files."
     metadata:
       cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
     languages:
