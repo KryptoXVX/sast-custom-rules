@@ -4,6 +4,6 @@ rules:
   languages:
     - generic
   pattern: |
-      # eslint-disable-next-line no-unsanitized/property
+      // eslint-disable-next-line no-unsanitized/property
   message: Disabled ESLint security rule, AppSec review is recommended
   severity: WARNING
