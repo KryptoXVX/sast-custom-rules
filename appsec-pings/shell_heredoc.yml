@@ -27,7 +27,7 @@ rules:
             <<-BASH
                 ...
             BASH
-    message: "We appear to be using string interpolation in a string that will be used as a shell command. Verify that the variables are sanitized. If you're not using interpolation, you can start your heredoc with `<<~'SH'` or `<<-'SH'`."
+    message: "We appear to be using string interpolation in a string that will be used as a shell command. Verify that the variables are sanitized. If you're not using interpolation, you should start your heredoc with `<<~'SH'` or `<<-'SH'`."
     languages: [ruby]
     severity: WARNING
     metadata:

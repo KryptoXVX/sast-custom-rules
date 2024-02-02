@@ -10,7 +10,7 @@ rules:
             metavariable: $MODULE
             regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
       - pattern: Net::HTTP::$X(...)
-    message: Usage of net/http or HTTParty detected. Consider using Gitlab::HTTP to make outbound HTTP requests.
+    message: Usage of net/http or HTTParty detected. Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
     metadata:
       cwe:
         - "CWE-918: Server-Side Request Forgery (SSRF)"

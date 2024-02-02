@@ -21,7 +21,7 @@ rules:
     pattern-sinks:
       - pattern: Net::HTTP::Get(...)
       - pattern: Net::HTTP::Post(...)
-    message: Detected HTTP request after insecure parsing of URL.
+    message: Detected HTTP request after insecure parsing of URL. Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
     metadata:
       cwe:
         - "CWE-918: Server-Side Request Forgery (SSRF)"

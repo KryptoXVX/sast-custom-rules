@@ -19,10 +19,7 @@ rules:
               YAML.load_file(...)
           - pattern: |
               Oj.load($X)
-    message: Checks for unsafe deserialization. Objects in Ruby can be serialized
-      into strings, then later loaded from strings. However, uses of load and
-      object_load can cause remote code execution. Loading user input with
-      MARSHAL or CSV can potentially be dangerous.
+    message: Deserializing user-controlled objects can cause vulnerabilities and frequently leads to remote command execution. Consider using secure-by-default alternatives like `YAML.safe_load` when possible. Review the input here carefully and use an allow-list if possible.
     metadata:
       category: security
       cwe:
