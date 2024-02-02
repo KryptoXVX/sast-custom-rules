@@ -4,5 +4,5 @@ rules:
     - generic
   pattern: |
       # rubocop:disable GitlabSecurity
-  message: Disabled rubocop security rule, AppSec review is recommended
+  message: A disabled RuboCop security rule was detected. Please try to avoid this if at all possible, otherwise an AppSec review is recommended.
   severity: WARNING

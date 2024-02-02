@@ -5,5 +5,5 @@ rules:
     - generic
   pattern: |
       // eslint-disable-next-line no-unsanitized/property
-  message: Disabled ESLint security rule, AppSec review is recommended
+  message: A disabled ESLint security rule was detected. Please try to avoid this if at all possible, otherwise an AppSec review is recommended.
   severity: WARNING
