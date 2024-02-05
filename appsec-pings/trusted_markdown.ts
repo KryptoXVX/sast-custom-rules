@@ -1,13 +1,13 @@
 const x = new vscode.MarkdownString(undefined, true)
-//ruleid: markdown-trusted
+//ruleid: glappsec_ts-markdown-trusted
 x.isTrusted = true
 
-//ok: markdown-trusted
+//ok: glappsec_ts-markdown-trusted
 x.isTrusted = false
 
 function test() {
     const markdown: vscode.MarkdownString = new vscode.MarkdownString(undefined, true);
 
-    //ruleid: markdown-trusted
+    //ruleid: glappsec_ts-markdown-trusted
     markdown.isTrusted = true;
 }
