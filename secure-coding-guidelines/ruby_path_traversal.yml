@@ -22,7 +22,7 @@ rules:
             Gitlab::PathTraversal.check_path_traversal!(...)
             ...
         - pattern: |
-            Gitlab::PathTraversal.check_allowed_absolute_path!(...)
+            Gitlab::PathTraversal.check_allowed_absolute_path_and_path_traversal!(...)
             ...
     pattern-sinks:
       - pattern: File.open(...)
