@@ -12,7 +12,7 @@ end
 def secureReadFile(x)
   Gitlab::PathTraversal.check_allowed_absolute_path!(x)
   random()
-  #ok: path-traversal
+  #ruleid: path-traversal
   File.write(x)
 end
 
