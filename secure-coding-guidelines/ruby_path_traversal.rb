@@ -20,6 +20,10 @@ end
 File.read(params[:filename])
 
 Gitlab::PathTraversal.check_allowed_absolute_path!(params[:filename])
+#ruleid: path-traversal
+File.write(params[:filename])
+
+Gitlab::PathTraversal.check_path_traversal!!(params[:filename])
 #ok: path-traversal
 File.write(params[:filename])
 
