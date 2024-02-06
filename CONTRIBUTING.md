@@ -13,7 +13,7 @@ To test at scale you can write your rule to a local file and then run [the comma
 ```sh
 semgrep ci --gitlab-sast --metrics off --config "${CI_BUILDS_DIR}/sast-custom-rules" \
         --include app --include lib --include workhorse \
-        --exclude '*_test.go' --exclude spec --exclude qa
+        --exclude '*_test.go' --exclude spec --exclude qa --exclude tooling
 ```
 
 There are 2 modifications to make:
