@@ -28,6 +28,9 @@ rules:
       - pattern: File.open(...)
       - pattern: File.read(...)
       - pattern: File.write(...)
+      - pattern: IO.read(...)
+      - pattern: IO.readlines(...)
+      - pattern: send_file(...)
     message: |
       "Potential path traversal detected. Please make sure that file paths are properly sanitized before performing operations on these files."
     metadata:
