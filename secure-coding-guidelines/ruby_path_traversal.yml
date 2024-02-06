@@ -1,0 +1,40 @@
+rules:
+  - id: path-traversal
+    mode: taint
+    pattern-sources:
+      - patterns:
+        - pattern: |
+            def $F(...,$ARG,...)
+              ...
+            end
+        - focus-metavariable: $ARG
+      - pattern: params
+    pattern-propagators:
+      - pattern: |
+          $S.each do |$E|
+          ...
+          end
+        from: $S
+        to: $E
+    pattern-sanitizers:
+      - pattern-either:
+        - pattern: |
+            Gitlab::PathTraversal.check_path_traversal!(...)
+            ...
+        - pattern: |
+            Gitlab::PathTraversal.check_allowed_absolute_path_and_path_traversal!(...)
+            ...
+    pattern-sinks:
+      - pattern: File.open(...)
+      - pattern: File.read(...)
+      - pattern: File.write(...)
+      - pattern: IO.read(...)
+      - pattern: IO.readlines(...)
+      - pattern: send_file(...)
+    message: |
+      "Potential path traversal detected. Please make sure that file paths are properly sanitized before performing operations on these files."
+    metadata:
+      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+    languages:
+      - "ruby"
+    severity: INFO
