@@ -24,9 +24,6 @@ sanitized.html_safe
 'hard coded string with no user input'.html_safe
 
 # ok: glappsec_dangerous_html_safe
-s_('translation of hard coded string with no user input').html_safe
-
-# ok: glappsec_dangerous_html_safe
 _('translation of hard coded string with no user input').html_safe
 
 # ok: glappsec_dangerous_html_safe

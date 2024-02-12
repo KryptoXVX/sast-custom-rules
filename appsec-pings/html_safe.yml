@@ -10,8 +10,6 @@ rules:
       - pattern-not: |
           '...'.html_safe
       - pattern-not: |
-          s_('...').html_safe
-      - pattern-not: |
           _('...').html_safe
       - pattern-not: |
           n_('...').html_safe
