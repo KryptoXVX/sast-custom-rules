@@ -12,7 +12,7 @@ rules:
         ...
   message: "`Gitlab::ImportExport::CommandLineUtil.$UNTAR` method used, verify if a symlink attack is possible"
   languages: [ruby]
-  severity: ERROR
+  severity: WARNING
   metadata:
     # https://gitlab.com/gitlab-org/gitlab/-/issues/371399#note_1125343804
     cve: CVE-b26b63bb8cb9d52c09689cb6cb313f00
@@ -20,6 +20,7 @@ rules:
       - https://gitlab.com/gitlab-org/gitlab/-/issues/349524
       - https://gitlab.com/gitlab-org/gitlab-foss/-/issues/23822
     category: security
+    security-severity: "HIGH"
 - id: glappsec_dangerous_string_interpolation
   mode: taint
   pattern-sanitizers:
