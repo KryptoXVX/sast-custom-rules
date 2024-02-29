@@ -1,0 +1,13 @@
+# Rule IDs should start with the `glappsec_` prefix
+rules:
+  - id: glappsec_ts-markdown-trusted
+    mode: taint
+    pattern-sources:
+      - pattern: $X = new vscode.MarkdownString(...)
+    pattern-sinks:
+      - pattern: $X.isTrusted = true
+    message: |
+      "Using `.isTrusted` on a MarkdownString because it's dangerous and allows injection of command:... links in VS Code which can be used to do things like open a terminal and run commands."
+    languages:
+      - "typescript"
+    severity: ERROR
