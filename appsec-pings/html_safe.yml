@@ -1,7 +1,45 @@
 rules:
   - id: glappsec_dangerous_html_safe
     patterns:
-      - pattern: $VAR.html_safe
+      # The way this works is that the first section searches all `.html_safe` usage and then excludes the format string
+      # functions that work with the percent operator. Then we have another rule that's dedicated only to them.
+      # Making a single pattern that works for both wasn't working well.
+      - pattern-either:
+          - patterns:
+            - pattern: $VAR.html_safe
+            - pattern-not: |
+                _(...).html_safe
+            - pattern-not-inside: |
+                _(...) % { ... }
+            - pattern-not-inside: |
+                _(...).html_safe % { ... }
+            - pattern-not: |
+                n_(...).html_safe
+            - pattern-not-inside: |
+                n_(...) % { ... }
+            - pattern-not-inside: |
+                n_(...).html_safe % { ... }
+            - pattern-not: |
+                s_(...).html_safe
+            - pattern-not-inside: |
+                s_(...) % { ... }
+            - pattern-not-inside: |
+                s_(...).html_safe % { ... }
+          - patterns:
+            - pattern: |
+                    _(...).html_safe % { ..., $KEY: $VALUE.html_safe, ...}
+            - pattern-not: |
+                    _(...).html_safe % { ..., $KEY: "...".html_safe, ...}
+          - patterns:
+            - pattern: |
+                    n_(...).html_safe % { ..., $KEY: $VALUE.html_safe, ...}
+            - pattern-not: |
+                    n_(...).html_safe % { ..., $KEY: "...".html_safe, ...}
+          - patterns:
+            - pattern: |
+                    s_(...).html_safe % { ..., $KEY: $VALUE.html_safe, ...}
+            - pattern-not: |
+                    s_(...).html_safe % { ..., $KEY: "...".html_safe, ...}
       - pattern-not: $SANITIZER.sanitize(...).html_safe
       - pattern-not-inside: |
           $VAR = $SANITIZER.sanitize(...)
@@ -9,10 +47,6 @@ rules:
           $VAR.html_safe
       - pattern-not: |
           '...'.html_safe
-      - pattern-not: |
-          _('...').html_safe
-      - pattern-not: |
-          n_('...').html_safe
       - pattern-not: |
           html_escape_once(...).html_safe
       - pattern-not: |
