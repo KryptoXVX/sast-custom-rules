@@ -1,5 +1,5 @@
 rules:
-  - id: unsafe-http-library-usage
+  - id: glappsec_unsafe-http-library-usage
     pattern-either:
       - patterns:
         - pattern: $MODULE.$METHOD(...)

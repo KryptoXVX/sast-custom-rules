@@ -1,5 +1,5 @@
 rules:
-  - id: bad-deserialization-yaml
+  - id: glappsec_bad-deserialization-yaml
     patterns:
       - pattern: |
           YAML.load($...ARGS)

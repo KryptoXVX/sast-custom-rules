@@ -11,7 +11,7 @@ tar_extract.each do |entry|
 
   destination = "/tmp/extracted/#{entry.full_name}" # Oops! We blindly use the entry file name for the destination.
   File.open(destination, "wb") do |out|
-    #ruleid: insecure-archive-operation
+    #ruleid: glappsec_insecure-archive-operation
     out.write(entry.read)
   end
 end

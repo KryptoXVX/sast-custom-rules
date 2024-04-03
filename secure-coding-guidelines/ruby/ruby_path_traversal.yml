@@ -1,5 +1,5 @@
 rules:
-  - id: path-traversal
+  - id: glappsec_path-traversal
     mode: taint
     pattern-sources:
       - patterns:

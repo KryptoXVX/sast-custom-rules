@@ -4,7 +4,7 @@
 # yamllint enable
 ---
 rules:
-  - id: dangerous-exec-command
+  - id: glappsec_dangerous-exec-command
     patterns:
       - pattern-either:
           - patterns:
