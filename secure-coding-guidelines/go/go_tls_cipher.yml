@@ -1,5 +1,5 @@
 rules:
-- id: "gosec.G402-1"
+- id: "glappsec_gosec.G402-1"
   patterns:
   - pattern-either:
     - pattern: |

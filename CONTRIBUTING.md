@@ -2,6 +2,8 @@
 
 To test a new rule you're writing, Semgrep has a really useful "playground" over at https://semgrep.dev/editor. Put your rule there with a bit of code you're trying to match (or not match) and have fun. Of course don't put active GitLab vulnerabilities in there.
 
+**Important** Make sure the rule ID begins with `glappsec_`.
+
 ### Tests
 
 Semgrep has a syntax to write unit tests which you can read about [here](https://semgrep.dev/docs/writing-rules/testing-rules/). You can see the [`appsec-pings/html_safe.rb`](./appsec-pings/html_safe.rb) file to see it in action. Semgrep requires that for a rule named `rule_name.yml`, the test file must be named `rule_name.ext` where `ext` is the normal extension for the programming language you're testing.

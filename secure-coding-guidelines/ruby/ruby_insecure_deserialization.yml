@@ -1,5 +1,5 @@
 rules:
-  - id: bad-deserialization
+  - id: glappsec_bad-deserialization
     mode: taint
     pattern-sources:
       - pattern-either:

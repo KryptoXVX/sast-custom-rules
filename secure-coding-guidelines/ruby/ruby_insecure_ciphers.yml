@@ -1,5 +1,5 @@
 rules:
-- id: "insecure-ciphers"
+- id: "glappsec_insecure-ciphers"
   patterns:
   - pattern: $MODULE.$METHOD(...)
   - pattern-either:

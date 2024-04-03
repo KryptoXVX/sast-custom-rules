@@ -1,5 +1,5 @@
 rules:
-  - id: dangerous-exec
+  - id: glappsec_dangerous-exec
     mode: taint
     pattern-sources:
       - patterns:

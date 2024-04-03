@@ -1,5 +1,5 @@
 rules:
-  - id: insecure-url-parsing-2
+  - id: glappsec_insecure-url-parsing-2
     mode: taint
     pattern-sources:
       - patterns:
