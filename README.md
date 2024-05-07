@@ -8,13 +8,13 @@ These rules detect code that is likely to lead to a vulnerability and where an A
 
 ### The bot commented on my MR, what do I do with this? Is there anything wrong?
 
-The bot uses custom SAST rules to look for code patterns that led to vulnerabilities before. We're trying to keep the noise level as low as it can be, but it's possible that there are no problems with your MR! Based on the findings enumerated in the bot's comment and the customized message for each finding, validate if they are true positives. If you would like help doing that do not hesitate to involve `@gitlab-com/gl-security/appsec`, they have already been pinged anyway!
+The bot uses custom SAST rules to look for code patterns that led to vulnerabilities before. We're trying to keep the noise level as low as it can be, but it's possible that there are no problems with your MR! Based on the findings enumerated in the bot's comment and the customized message for each finding, validate if they are true positives. If you would like help doing that do not hesitate to involve `@gitlab-com/gl-security/product-security/appsec`, they have already been pinged anyway!
 
 If the finding was indeed a true positive, the bot will remove the comment once the issue has been resolved. If it is a false positive then don't worry, the comment is not blocking and you can proceed as normal.
 
 ### I have feedback, where do I give it?
 
-Open an issue in this project and ping `@gitlab-com/gl-security/appsec`. Be aware that this is a public project so please open a confidential issue if you're going to discuss about existing vulnerabilities.
+Open an issue in this project and ping `@gitlab-com/gl-security/product-security/appsec`. Be aware that this is a public project so please open a confidential issue if you're going to discuss about existing vulnerabilities.
 
 ### How to add new rules?
 

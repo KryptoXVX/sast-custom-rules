@@ -33,7 +33,7 @@ You can then use the output of this to see if you get the expected results on th
 
 It can be useful to run the command once using the old rule and output to a file to have a baseline and then do it again with the new rule and diff both outputs.
 
-For example the output of `diff --color baseline.txt new.txt` for [this MR](https://gitlab.com/gitlab-com/gl-security/appsec/sast-custom-rules/-/merge_requests/17) was
+For example the output of `diff --color baseline.txt new.txt` for [this MR](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/merge_requests/17) was
 
 ```diff
 4c4
