@@ -14,7 +14,13 @@ If the finding was indeed a true positive, the bot will remove the comment once 
 
 ### I have feedback, where do I give it?
 
-Open an issue in this project and ping `@gitlab-com/gl-security/product-security/appsec`. Be aware that this is a public project so please open a confidential issue if you're going to discuss about existing vulnerabilities.
+We have created [issue labels in `gitlab-org`](https://gitlab.com/groups/gitlab-org/-/labels?search=appsec-sast) that you can use:
+
+- `appsec-sast::commented` is added automatically when the bot comments
+- `appsec-sast::helpful` should be added when the custom rules helped address a true positive, or was otherwise helpful/informative
+- `appsec-sast::unhelpful` can be added by any team member to signal a low quality or unhelpful result
+
+For specific feedback, open an issue in this project and ping `@gitlab-com/gl-security/product-security/appsec`. Be aware that this is a public project so please open a confidential issue if you're going to discuss about existing vulnerabilities.
 
 ### How to add new rules?
 
