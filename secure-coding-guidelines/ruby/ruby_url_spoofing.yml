@@ -1,0 +1,22 @@
+rules:
+  - id: glappsec_url-spoofing
+    mode: taint
+    pattern-sources:
+      - pattern: params
+      - pattern: request.env
+      - pattern: request.referer
+    pattern-sanitizers:
+      - pattern: external_redirect_path(...)
+    pattern-sinks:
+      - pattern: link_to(...)
+    metadata:
+      category: security
+      likelihood: MEDIUM
+      impact: MEDIUM
+      confidence: MEDIUM
+    message: Potential path traversal detected. Make sure that the path name is
+      sanitized before passing it to sensitive functions like `os.Open()` or
+      `path.Join()`.
+    languages:
+      - ruby
+    severity: WARNING
