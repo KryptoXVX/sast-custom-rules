@@ -1,0 +1,14 @@
+rules:
+  - id: glappsec_redos_2
+    patterns:
+      - pattern: Regexp.new($B)
+      - metavariable-analysis:
+          analyzer: redos
+          metavariable: $B
+    message: Regex $B is vulnerable to catastrophic backtracking. This may result in excessive resource consumption
+      when applied to certain inputs, or when the user is allowed to control the
+      match target. Avoid allowing users to specify regular expressions
+      processed by the server.
+    languages:
+      - ruby
+    severity: ERROR
