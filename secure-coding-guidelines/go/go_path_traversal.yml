@@ -12,6 +12,7 @@ rules:
       - pattern: path.Clean(...)
       - pattern: filepath.Clean(...)
     pattern-sinks:
+      - pattern: os.OpenFile(...)
       - pattern: os.Open(...)
       - pattern: path.Join(...)
       - pattern: filepath.Join(...)
