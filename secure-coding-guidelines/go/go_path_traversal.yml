@@ -1,0 +1,25 @@
+rules:
+  - id: glappsec_path-traversal-go
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-inside: |
+              func $FUNC($X string, ...) (...) {
+                ...
+              }
+          - focus-metavariable: $X
+    pattern-sanitizers:
+      - pattern: path.Clean(...)
+      - pattern: filepath.Clean(...)
+    pattern-sinks:
+      - pattern: os.Open(...)
+      - pattern: path.Join(...)
+    metadata:
+      category: security
+      likelihood: MEDIUM
+      impact: MEDIUM
+      confidence: MEDIUM
+    message: Potential path traversal detected. Make sure that the path name is sanitized before passing it to sensitive functions like `os.Open()` or `path.Join()`.
+    languages:
+      - go
+    severity: WARNING
