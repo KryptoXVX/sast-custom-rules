@@ -1,0 +1,10 @@
+rules:
+  - id: glappsec_ci-job-token
+    languages: [ruby]
+    severity: WARNING
+    message: "An AppSec review is recommended for changes related to CI JOB TOKEN."
+    pattern-either:
+      - pattern-regex: ^.*JOB_TOKEN.*$
+      - pattern-regex: ^.*job_token.*$
+      - pattern-regex: ^.*JobToken.*$
+      - pattern-regex: ^.*Job-Token.*$
