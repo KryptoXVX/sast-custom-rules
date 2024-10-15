@@ -1,0 +1,25 @@
+rules:
+  - id: glappsec_dangerous_redirect
+    mode: taint
+    pattern-sources:
+      - pattern: params
+      - pattern: cookies
+      - pattern: request.env
+      - pattern: request.referer
+    pattern-sinks:
+      - pattern: redirect_to(...)
+    metadata:
+      category: security
+      technology:
+        - rails
+      subcategory:
+        - vuln
+      likelihood: MEDIUM
+      impact: MEDIUM
+      confidence: MEDIUM
+    message: When a redirect uses user input, a malicious user can spoof a website
+      under a trusted URL or cause XSS using javascript URLs. When using
+      user-supplied values, sanitize the value before using it for the redirect.
+    languages:
+      - ruby
+    severity: WARNING
