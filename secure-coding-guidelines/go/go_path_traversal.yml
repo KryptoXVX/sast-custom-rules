@@ -8,29 +8,28 @@ rules:
       `path.Join()`.
     pattern-sources:
       - patterns:
-        - pattern-either:
-            - pattern-inside: |
-                func $FUNC($X string, ...) {
-                  ...
-                }
-            - pattern-inside: |
-                func $FUNC($X, ...) {
-                  ...
-                }
-        - focus-metavariable: $X
+          - pattern-either:
+              - pattern-inside: |
+                  func $FUNC($X string, ...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  func $FUNC($X, ...) {
+                    ...
+                  }
+          - focus-metavariable: $X
     pattern-sinks:
       - pattern-either:
           - pattern: |
-              path.Join(...)
+              path.Join(..., $X)
               ...
               os.OpenFile(...)
           - pattern: |-
-              path.Join(...)
+              path.Join(..., $X)
               ...
               os.Open(...)
-          - pattern: os.Open(path.Join(...))
-          - pattern: os.OpenfFile(filepath.Join(...))
-          - pattern: path.Join(..., $X)
+          - pattern: os.Open(path.Join(..., $X))
+          - pattern: os.OpenfFile(filepath.Join(..., $X))
     pattern-sanitizers:
       - pattern: path.Join(string(os.PathSeparator), path.Clean($X))
       - pattern: filepath.Join(string(os.PathSeparator), path.Clean($X))
