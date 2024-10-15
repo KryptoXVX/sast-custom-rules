@@ -1,13 +1,22 @@
-func OpenFile(filepath string) (file *os.File, fi os.FileInfo, err error) {
-    //ok: glappsec_path-traversal-go
-	file, err = os.Open(filepath.Clean(filepath))
-
-    //ok: glappsec_path-traversal-go
-	file, err = path.Join(path.Clean(filepath))
+func PathTest(evilPath string) {
+    goodprefix := "/home/directory/"
 
     //ruleid: glappsec_path-traversal-go
-    file, err = os.Open(filepath)
-
+	result1 := path.Join("goodprefix", evilPath)
+    
     //ruleid: glappsec_path-traversal-go
-    file, err = path.Join(filepath, "test")
+	result2 := path.Join(goodprefix, path.Clean(evilPath))
+
+    //ok: glappsec_path-traversal-go
+	result3 := path.Join(goodprefix, path.Join("/", path.Clean(evilPath)))
+}
+
+func PathTest2(evilPath string) {
+    //ruleid: glappsec_path-traversal-go
+	result1 := path.Join("goodprefix", evilPath)
+   
+    os.Open(result1)
+
+    //ok: glappsec_path-traversal-go
+	result3 := os.Open(path.Join(goodprefix, path.Join("/", path.Clean(evilPath))))
 }

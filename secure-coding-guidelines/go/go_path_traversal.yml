@@ -1,27 +1,44 @@
 rules:
   - id: glappsec_path-traversal-go
-    mode: taint
+    languages:
+      - go
+    severity: WARNING
+    message: Potential path traversal detected. Make sure that the path name is
+      sanitized before passing it to sensitive functions like `os.Open()` or
+      `path.Join()`.
     pattern-sources:
       - patterns:
-          - pattern-inside: |
-              func $FUNC($X string, ...) (...) {
-                ...
-              }
-          - focus-metavariable: $X
-    pattern-sanitizers:
-      - pattern: path.Clean(...)
-      - pattern: filepath.Clean(...)
+        - pattern-either:
+            - pattern-inside: |
+                func $FUNC($X string, ...) {
+                  ...
+                }
+            - pattern-inside: |
+                func $FUNC($X, ...) {
+                  ...
+                }
+        - focus-metavariable: $X
     pattern-sinks:
-      - pattern: os.OpenFile(...)
-      - pattern: os.Open(...)
-      - pattern: path.Join(...)
-      - pattern: filepath.Join(...)
+      - pattern-either:
+          - pattern: |
+              path.Join(...)
+              ...
+              os.OpenFile(...)
+          - pattern: |-
+              path.Join(...)
+              ...
+              os.Open(...)
+          - pattern: os.Open(path.Join(...))
+          - pattern: os.OpenfFile(filepath.Join(...))
+          - pattern: path.Join(..., $X)
+    pattern-sanitizers:
+      - pattern: path.Join(string(os.PathSeparator), path.Clean($X))
+      - pattern: filepath.Join(string(os.PathSeparator), path.Clean($X))
+      - pattern: path.Join("/", path.Clean($X))
+      - pattern: filepath.Join("/", path.Clean($X))
+    mode: taint
     metadata:
       category: security
       likelihood: MEDIUM
       impact: MEDIUM
       confidence: MEDIUM
-    message: Potential path traversal detected. Make sure that the path name is sanitized before passing it to sensitive functions like `os.Open()` or `path.Join()`.
-    languages:
-      - go
-    severity: WARNING
