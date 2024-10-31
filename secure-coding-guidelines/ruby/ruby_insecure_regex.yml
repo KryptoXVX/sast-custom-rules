@@ -7,9 +7,10 @@ rules:
       - metavariable-regex:
           metavariable: $V
           regex: /(.{2}(?<!\\A)[^\/]+|[^\/]+(?<!\\[Zz]))\/
-    message: Found an incorrectly-bounded regex. Ruby regex behavior is multiline by
-      default and lines should be terminated by `\A` for beginning of line and
-      `\Z` for end of line, respectively.
+    message: Detected a regular expression that may not be properly anchored. 
+      In Ruby, regular expressions are multiline by default. 
+      To prevent unintended matches and improve precision, use `\A` to anchor the start of the string and `\z` or `\Z` for the end. 
+      This avoids matching across multiple lines, ensuring ensuring precise matches.
     languages:
       - ruby
     severity: ERROR
