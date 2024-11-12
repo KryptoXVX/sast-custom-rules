@@ -41,29 +41,22 @@ rules:
       - pattern-not-inside: |
           $CMD = "...";
           ...
-    message: Detected non-static command inside Command. Audit the input to
-      'exec.Command'. If unverified user data can reach this call site, this is
-      a code injection vulnerability. A malicious actor can inject a malicious
-      script to execute arbitrary code.
+    message: >
+      Detected non-static command inside Command. Audit the input to 
+      'exec.Command'. If unverified user data can reach this call site, this is 
+      a code injection vulnerability. A malicious actor can inject a malicious 
+      script to execute arbitrary code. onsult GitLab's secure coding guidelines for more information: 
+      https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#os-command-injection-guidelines
     metadata:
       cwe:
         - "CWE-94: Improper Control of Generation of Code ('Code Injection')"
-      owasp:
-        - A03:2021 - Injection
-      category: security
-      technology:
-        - go
-      confidence: LOW
+      confidence: HIGH
       references:
         - https://owasp.org/Top10/A03_2021-Injection
-      cwe2022-top25: true
-      subcategory:
-        - audit
-      likelihood: LOW
-      impact: HIGH
+        - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#os-command-injection-guidelines
       license: Commons Clause License Condition v1.0[LGPL-2.1-only]
       vulnerability_class:
-        - Code Injection
+        - OS command injection
     severity: ERROR
     languages:
       - go
