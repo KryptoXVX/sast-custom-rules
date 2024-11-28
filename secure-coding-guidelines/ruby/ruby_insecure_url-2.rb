@@ -4,7 +4,7 @@ options = {
       }
 
 begin
-  #ruleid: glappsec_insecure-url-construction
+  #ruleid: glappsec_insecure-url-construction-2
   Gitlab::HTTP.get(cube_server_url(params[:path]), options)  
 rescue Gitlab::Json.parser_error, *Gitlab::HTTP::HTTP_ERRORS => e  
   return ServiceResponse.error(message: e.message, reason: :bad_gateway)  
@@ -15,7 +15,7 @@ options = {
       }
 
 begin
-  #ok: glappsec_insecure-url-construction
+  #ok: glappsec_insecure-url-construction-2
   Gitlab::HTTP.get(cube_server_url(params[:path]), options)  
 rescue Gitlab::Json.parser_error, *Gitlab::HTTP::HTTP_ERRORS => e  
   return ServiceResponse.error(message: e.message, reason: :bad_gateway)  
