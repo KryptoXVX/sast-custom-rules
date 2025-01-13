@@ -28,6 +28,7 @@ rules:
       - pattern: escape(...)
       - pattern: sanitize(...)
       - pattern: $JQUERY.attr('...', ...)
+      - pattern: lodashEscape(...)
   pattern-sinks:
     - patterns:
       - pattern: $SINK
