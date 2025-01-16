@@ -11,7 +11,9 @@ If you copy any new rules from the [Semgrep registry](https://semgrep.dev/r), th
 // Source: <link to the original rule>
 ```
 
-You can find an example MR with the required licensing contents [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/merge_requests/31/diffs). Any rules that have been copied from the registry, but modified in any way should be prefixed as below:
+You can find an example MR with the required licensing contents [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/merge_requests/31/diffs). 
+
+Any rules that have been copied from the registry, but modified in any way should additionally be prefixed as below:
 ```
 // Modification. Copyright owner: [Date of Modification] - present GitLab, Inc.  
 ```
