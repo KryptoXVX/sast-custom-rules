@@ -4,6 +4,20 @@ To test a new rule you're writing, Semgrep has a really useful "playground" over
 
 **Important** Make sure the rule ID begins with `glappsec_`.
 
+### Licensing
+If you copy any new rules from the [Semgrep registry](https://semgrep.dev/r), they should include the license at the top of the rule, like so:
+```
+// License: Semgrep Rules License v. 1.0 (https://semgrep.dev/legal/rules-license/)
+// Source: <link to the original rule>
+```
+
+You can find an example MR with the required licensing contents [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/merge_requests/31/diffs). 
+
+Any rules that have been copied from the registry, but modified in any way should additionally be prefixed as below:
+```
+// Modification. Copyright owner: [Date of Modification] - present GitLab, Inc.  
+```
+
 ### Tests
 
 Semgrep has a syntax to write unit tests which you can read about [here](https://semgrep.dev/docs/writing-rules/testing-rules/). You can see the [`appsec-pings/html_safe.rb`](./appsec-pings/html_safe.rb) file to see it in action. Semgrep requires that for a rule named `rule_name.yml`, the test file must be named `rule_name.ext` where `ext` is the normal extension for the programming language you're testing.
