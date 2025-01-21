@@ -33,7 +33,7 @@ rules:
       - pattern: filepath.Join("/", path.Clean($X))
     mode: taint
     metadata:
-      confidence: MEDIUM
+      confidence: HIGH
       references:
         - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#path-traversal-guidelines
       vulnerability_class:

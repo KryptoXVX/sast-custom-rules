@@ -32,7 +32,7 @@ rules:
           regex: (OpenFile|MkdirAll)
       - focus-metavariable: $ARG
     metadata:
-      confidence: MEDIUM
+      confidence: LOW
       references:
         - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#working-with-archive-files
       vulnerability_class:

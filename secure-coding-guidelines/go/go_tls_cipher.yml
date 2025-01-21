@@ -20,6 +20,6 @@ rules:
       - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#tls-minimum-recommended-version
     vulnerability_class:
       - TLS minimum recommended version
-  severity: ERROR
+  severity: WARNING
   languages:
     - "go"
