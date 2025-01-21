@@ -1,5 +1,5 @@
 rules:
-- id: "glappsec_gosec.G402-1"
+- id: "glappsec_insecure_tls-go"
   patterns:
   - pattern-either:
     - pattern: |
@@ -9,12 +9,17 @@ rules:
   - metavariable-regex:
       metavariable: "$CIPHERS"
       regex: "tls\\.(?!TLS_AES_256_GCM_SHA384|TLS_AES_128_GCM_SHA256|TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384|TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384|TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256|TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)"
-  message: "Usage of a cryptographically insecure cipher suite has been detected.
-    It is recommended that alternative ciphers be used instead.
-    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers\n"
+  message: >
+    Usage of a cryptographically insecure cipher suite has been detected. 
+    It is recommended that alternative ciphers be used instead. 
+    Consult GitLab's secure coding guidelines for more information: 
+    https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers
   metadata:
-    cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
-    owasp: "A6:2021: Vulnerable and Outdated Components"
-  severity: "WARNING"
+    confidence: HIGH
+    references:
+      - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#tls-minimum-recommended-version
+    vulnerability_class:
+      - TLS minimum recommended version
+  severity: WARNING
   languages:
     - "go"

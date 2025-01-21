@@ -20,24 +20,28 @@ rules:
           }
       - pattern-not-inside: >
           func $FUNC($SRC, $DEST string) {
-             ...
-             if !strings.HasPrefix(..., filepath.Clean($DEST) + string(os.PathSeparator)) {
-             ...
-             }
-             ...
-           }
+            ...
+            if !strings.HasPrefix(..., filepath.Clean($DEST) + string(os.PathSeparator)) {
+            ...
+            }
+            ...
+          }
       - pattern: os.$METHOD(..., $ARG, ...)
       - metavariable-regex:
           metavariable: $METHOD
           regex: (OpenFile|MkdirAll)
       - focus-metavariable: $ARG
     metadata:
-      category: security
-      likelihood: MEDIUM
-      impact: MEDIUM
-      confidence: MEDIUM
-    message: Potential zip slip attack detected. Make sure that the path name of
-      unzipped files are sanitized before passing it to `os` functions.
+      confidence: LOW
+      references:
+        - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#working-with-archive-files
+      vulnerability_class:
+        - Zip Slip
+    message: >
+      Potential zip slip attack detected. Make sure that the path name of 
+      unzipped files are sanitized before passing it to `os` functions. 
+      Consult Gitlab's secure coding guidelines for more information: 
+      https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#working-with-archive-files"
     languages:
       - go
-    severity: WARNING
+    severity: ERROR
