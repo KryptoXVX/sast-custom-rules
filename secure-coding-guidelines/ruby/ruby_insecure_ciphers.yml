@@ -33,12 +33,15 @@ rules:
   - metavariable-regex:
       metavariable: $MODULE
       regex: ^((?!Gitlab::HTTP)|Net::HTTP(::Get|::Post)?|HTTParty)$
-  message: "Usage of a cryptographically insecure cipher suite has been detected.
+  message: >
+    Usage of a cryptographically insecure cipher suite has been detected.
     It is recommended that alternative ciphers be used instead.
-    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers\n"
+    Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#ciphers"
   metadata:
-    cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
-    owasp: "A6:2021: Vulnerable and Outdated Components"
-  severity: "WARNING"
-  languages:
-    - "ruby"
+      vulnerability_class: "TLS minimum recommended version"
+      technology:
+        - ruby
+        - rails
+      confidence: HIGH
+    severity: INFO
+    

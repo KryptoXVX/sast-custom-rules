@@ -33,11 +33,13 @@ rules:
             ...
         - pattern: $SINK.read
         - focus-metavariable: $SINK
-    message: |
-      "Insecure archive operation detected.
-      Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#utilities-for-safely-working-with-archive-files"
+    message: >
+      Insecure archive operation detected.
+      Consult GitLab's secure coding guidelines for more information: https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#utilities-for-safely-working-with-archive-files
     metadata:
-      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
-    severity: "ERROR"
-    languages:
-      - "ruby"
+      vulnerability_class: "Working with archive files"
+      technology:
+        - ruby
+        - rails
+      confidence: MEDIUM
+    severity: WARNING

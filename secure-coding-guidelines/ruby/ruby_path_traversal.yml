@@ -31,10 +31,14 @@ rules:
       - pattern: IO.read(...)
       - pattern: IO.readlines(...)
       - pattern: send_file(...)
-    message: |
-      "Potential path traversal detected. Please make sure that file paths are properly sanitized before performing operations on these files."
+    message: >
+      Potential path traversal detected. 
+      Please make sure that file paths are properly sanitized before performing operations on these files. 
+      Refer to Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#path-traversal-guidelines for more information.
     metadata:
-      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
-    languages:
-      - "ruby"
-    severity: INFO
+      vulnerability_class: "Path traversal"
+      technology:
+        - ruby
+        - rails
+      confidence: HIGH
+    severity: WARNING

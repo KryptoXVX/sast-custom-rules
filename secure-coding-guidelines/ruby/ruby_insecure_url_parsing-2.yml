@@ -27,16 +27,14 @@ rules:
         - metavariable-regex:
             metavariable: $MODULE
             regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
-    message: Detected HTTP request after insecure parsing of URL. Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
+    message: >
+      Detected HTTP request after insecure parsing of URL. 
+      Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
+      Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#server-side-request-forgery-ssrf for more information.
     metadata:
-      cwe:
-        - "CWE-918: Server-Side Request Forgery (SSRF)"
-      owasp:
-        - A03:2021 - Injection
-      category: security
+      vulnerability_class: "Server side request forgery"
       technology:
         - ruby
         - rails
+      confidence: HIGH
     severity: WARNING
-    languages:
-      - ruby
