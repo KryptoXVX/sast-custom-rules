@@ -39,6 +39,6 @@ rules:
       technology:
         - ruby
         - rails
-        confidence: HIGH
+      confidence: HIGH
     severity: ERROR
     

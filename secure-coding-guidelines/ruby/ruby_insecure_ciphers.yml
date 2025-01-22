@@ -43,5 +43,5 @@ rules:
         - ruby
         - rails
       confidence: HIGH
-    severity: INFO
+  severity: INFO
     

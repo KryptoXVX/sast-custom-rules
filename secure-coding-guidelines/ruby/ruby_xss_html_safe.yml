@@ -58,9 +58,12 @@ rules:
       - pattern-not: |
           content_tag(...).html_safe
       - pattern-not-regex: '"(?=.*#{[A-Z0-9_]+})(?!.*#{[a-z0-9_]+}).*(?<!\\)"' # This matches strings with only #{INTERPOLATED_CONSTANTS} and excludes them
-    message: "`html_safe` usage is risky and frequently leads to XSS (see [examples](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/blob/main/appsec-pings/html_safe.yml?ref_type=heads#L33)). Please refactor to avoid `html_safe` if at all possible and otherwise review carefully to make sure that no unsanitized data can reach this method or variable. Keep in mind that even if there is no user input flowing to this `html_safe` call today, this could change in the future so it's better to sanitize everything."
-    languages: [ruby]
-    severity: WARNING
+    message: >
+      `html_safe` usage is risky and frequently leads to XSS 
+      (see [examples](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/blob/main/appsec-pings/html_safe.yml?ref_type=heads#L33)). 
+      Please refactor to avoid `html_safe` if at all possible and otherwise review carefully to make sure that no unsanitized data can reach this method or variable. 
+      Keep in mind that even if there is no user input flowing to this `html_safe` call today, 
+      this could change in the future so it's better to sanitize everything.
     metadata:
       references:
         - https://gitlab.com/gitlab-org/gitlab/-/issues/33668
@@ -68,4 +71,10 @@ rules:
         - https://gitlab.com/gitlab-org/gitlab/-/issues/254710
         - https://gitlab.com/gitlab-org/gitlab/-/issues/299143
         - https://gitlab.com/gitlab-org/gitlab/-/issues/409346
-      category: security
+      vulnerability_class: "XSS"
+      technology:
+        - ruby
+        - rails
+      confidence: MEDIUM
+    severity: WARNING
+    
