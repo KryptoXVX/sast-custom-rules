@@ -1,0 +1,25 @@
+# License: Semgrep Rules License v. 1.0 (https://semgrep.dev/legal/rules-license/)
+# Source: https://github.com/semgrep/semgrep-rules/blob/develop/yaml/semgrep/missing-message-field.yaml
+
+rules:
+  - id: missing-message-field
+    message: >-
+      This rule does not have a message. Consider writing a message that explains why this is an issue and
+      how to fix it.
+    languages: [yaml]
+    patterns:
+      - pattern-inside: "rules: [..., $RULE, ...]"
+      - pattern: "id: $RULEID"
+      - pattern-not-inside: |
+          - ...
+            message: ...
+      - pattern-not-inside: |
+          - ...
+            mode: extract
+    severity: WARNING
+    metadata:
+      category: correctness
+      technology:
+        - semgrep
+      references:
+      - https://semgrep.dev/docs/writing-rules/rule-syntax/
