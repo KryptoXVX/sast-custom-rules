@@ -1,0 +1,19 @@
+rules:
+  - id: missing-severity-field
+    message: >-
+      This rule does not have a severity field. 
+      All secure coding guideline rules must include severity.
+    languages: [yaml]
+    patterns:
+      - pattern-inside: "rules: [..., $RULE, ...]"
+      - pattern: "id: $RULEID"
+      - pattern-not-inside: |
+          - ...
+            severity: ...
+    severity: WARNING
+    metadata:
+      category: correctness
+      technology:
+        - semgrep
+      references:
+      - https://semgrep.dev/docs/writing-rules/rule-syntax/
