@@ -41,4 +41,4 @@ rules:
         - ruby
         - rails
       confidence: HIGH
-    severity: WARNING
+    severity: ERROR
