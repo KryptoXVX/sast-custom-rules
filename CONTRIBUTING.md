@@ -2,7 +2,20 @@
 
 To test a new rule you're writing, Semgrep has a really useful "playground" over at https://semgrep.dev/editor. Put your rule there with a bit of code you're trying to match (or not match) and have fun. Of course don't put active GitLab vulnerabilities in there.
 
-**Important** Make sure the rule ID begins with `glappsec_`.
+## Style guide
+1. Make sure the rule ID begins with `glappsec_`.
+1. For rules that enforce [secure coding guidelines](https://docs.gitlab.com/ee/development/secure_coding_guidelines.html), the following fields must be included in the yaml:
+
+  ```yml
+  message: > 
+    Detection reasoning. Link to the secure coding guideline.
+  metadata:
+    vulnerability_class: "Class of vulnerability or title of the offended secure coding guideline"
+    confidence: LOW/MEDIUM/HIGH
+    severity: INFO/WARNING/ERROR
+  ```
+
+  You can find an example of a compliant rule [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/blob/025b2dbe6c8434962c491a9db3e1640d4fc48ec4/secure-coding-guidelines/ruby/ruby_command_injection.yml).
 
 ### Licensing
 If you copy any new rules from the [Semgrep registry](https://semgrep.dev/r), they should include the license at the top of the rule, like so:
