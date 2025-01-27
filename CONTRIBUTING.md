@@ -12,7 +12,7 @@ To test a new rule you're writing, Semgrep has a really useful "playground" over
   metadata:
     vulnerability_class: "Class of vulnerability or title of the offended secure coding guideline"
     confidence: LOW/MEDIUM/HIGH
-    severity: INFO/WARNING/ERROR
+  severity: INFO/WARNING/ERROR
   ```
 
   You can find an example of a compliant rule [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/blob/025b2dbe6c8434962c491a9db3e1640d4fc48ec4/secure-coding-guidelines/ruby/ruby_command_injection.yml).
