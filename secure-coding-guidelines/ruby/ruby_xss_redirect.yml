@@ -8,18 +8,16 @@ rules:
       - pattern: request.referer
     pattern-sinks:
       - pattern: redirect_to(...)
-    metadata:
-      category: security
-      technology:
-        - rails
-      subcategory:
-        - vuln
-      likelihood: MEDIUM
-      impact: MEDIUM
-      confidence: MEDIUM
-    message: When a redirect uses user input, a malicious user can spoof a website
+    message: >
+      When a redirect uses user input, a malicious user can spoof a website
       under a trusted URL or cause XSS using javascript URLs. When using
       user-supplied values, sanitize the value before using it for the redirect.
     languages:
       - ruby
-    severity: WARNING
+    metadata:
+      vulnerability_class: "Open redirect"
+      technology:
+        - ruby
+        - rails
+      confidence: HIGH
+    severity: ERROR

@@ -8,7 +8,12 @@ rules:
     message: Regex $B is vulnerable to catastrophic backtracking. This may result in excessive resource consumption
       when applied to certain inputs, or when the user is allowed to control the
       match target. Avoid allowing users to specify regular expressions
-      processed by the server.
-    languages:
-      - ruby
-    severity: ERROR
+      processed by the server. Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#denial-of-service-redos--catastrophic-backtracking 
+      for more information.
+    metadata:
+      vulnerability_class: "Denial of Service (ReDoS) / Catastrophic Backtracking"
+      technology:
+        - ruby
+        - rails
+      confidence: MEDIUM
+    severity: WARNING

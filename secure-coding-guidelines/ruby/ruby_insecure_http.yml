@@ -10,16 +10,14 @@ rules:
             metavariable: $MODULE
             regex: ^((?!Gitlab::HTTP)|Net::HTTP|HTTParty)$
       - pattern: Net::HTTP::$X(...)
-    message: Usage of net/http or HTTParty detected. Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
+    message: >
+      Usage of net/http or HTTParty detected. 
+      Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities.
+      Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#server-side-request-forgery-ssrf for more information.
     metadata:
-      cwe:
-        - "CWE-918: Server-Side Request Forgery (SSRF)"
-      owasp:
-        - A10:2021 - Server-Side Request Forgery (SSRF)
-      category: security
+      vulnerability_class: "Server side request forgery"
       technology:
         - ruby
         - rails
+      confidence: HIGH
     severity: WARNING
-    languages:
-      - ruby

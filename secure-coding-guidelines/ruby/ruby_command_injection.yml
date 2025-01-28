@@ -29,19 +29,16 @@ rules:
         - patterns:
             - pattern: |
                 `...#{...}...`
-    message: Detected non-static command inside $EXEC. Audit the input to '$EXEC'.
+    message: >
+      Detected non-static command inside $EXEC. Audit the input to '$EXEC'.
       If unverified user data can reach this call site, this is a code injection
       vulnerability. A malicious actor can inject a malicious script to execute
       arbitrary code. Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#os-command-injection-guidelines for more information.
     metadata:
-      cwe:
-        - "CWE-94: Improper Control of Generation of Code ('Code Injection')"
-      owasp:
-        - A03:2021 - Injection
-      category: security
+      vulnerability_class: "OS command injection"
       technology:
         - ruby
         - rails
+      confidence: HIGH
     severity: ERROR
-    languages:
-      - ruby
+    

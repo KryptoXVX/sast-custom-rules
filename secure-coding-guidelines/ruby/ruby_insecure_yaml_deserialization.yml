@@ -19,16 +19,13 @@ rules:
           YAML.load(..., $FILE, ...)
       - pattern-not-inside: |
           YAML.load(..., File.read("...", ...), ...)
-    fix: Psych.safe_load($...ARGS)
-    message: Deserializing user-controlled objects can cause vulnerabilities and frequently leads to remote command execution. Consider using secure-by-default alternatives like `YAML.safe_load` when possible. Review the input here carefully and use an allow-list if possible.
+    message: >
+      Deserializing user-controlled objects can cause vulnerabilities and frequently leads to remote command execution. 
+      Consider using secure-by-default alternatives like `YAML.safe_load` when possible. Review the input here carefully and use an allow-list if possible.
     metadata:
-      cwe:
-        - "CWE-502: Deserialization of Untrusted Data"
+      vulnerability_class: "Deserialization"
       technology:
         - ruby
-        - yaml
-      owasp:
-        - A08:2017 - Insecure Deserialization
-    languages:
-      - ruby
+        - rails
+      confidence: HIGH
     severity: ERROR
