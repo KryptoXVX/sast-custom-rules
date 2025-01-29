@@ -1,5 +1,5 @@
 rules:
-  - id: missing-message-field
+  - id: missing-metadata-fields
     message: >-
       This rule does not have the required metadata fields. 
       All secure coding guideline rules must include vulnerability_class and confidence.
