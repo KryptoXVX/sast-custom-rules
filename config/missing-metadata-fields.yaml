@@ -1,0 +1,22 @@
+rules:
+  - id: missing-metadata-fields
+    message: >-
+      This rule does not have the required metadata fields. 
+      All secure coding guideline rules must include vulnerability_class and confidence.
+    languages: [yaml]
+    patterns:
+      - pattern-inside: "rules: [..., $RULE, ...]"
+      - pattern: "id: $RULEID"
+      - pattern-not-inside: |
+          - ...
+            metadata:
+              confidence: ...
+              vulnerability_class: ...
+              ...
+    severity: WARNING
+    metadata:
+      category: correctness
+      technology:
+        - semgrep
+      references:
+      - https://semgrep.dev/docs/writing-rules/rule-syntax/

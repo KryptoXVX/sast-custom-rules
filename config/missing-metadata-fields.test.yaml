@@ -1,0 +1,28 @@
+rules:
+  # ruleid: missing-metadata-fields
+  - id: unchecked-subprocess-call
+    patterns:
+      - pattern: |
+          subprocess.call(...)
+      - pattern-not-inside: |
+          $S = subprocess.call(...)
+      - pattern-not-inside: |
+          subprocess.call(...) == $X
+    severity: WARNING
+    fix: subprocess.check_call(...)
+  # ok: missing-metadata-fields
+  - id: other-rule
+    pattern: <div>hello</div>
+    languages: [generic]
+    severity: INFO
+    metadata:
+      confidence: HIGH
+      vulnerability_class: Path traversal
+  # ok: missing-metadata-fields
+  - id: other-rule-2
+    pattern: <div>hello</div>
+    languages: [generic]
+    metadata:
+      vulnerability_class: Path traversal
+      confidence: HIGH
+    severity: INFO
