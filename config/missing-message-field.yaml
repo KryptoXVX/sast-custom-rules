@@ -1,5 +1,6 @@
 # License: Semgrep Rules License v. 1.0 (https://semgrep.dev/legal/rules-license/)
 # Source: https://github.com/semgrep/semgrep-rules/blob/develop/yaml/semgrep/missing-message-field.yaml
+# Modification. Copyright owner: 29th January 2025 - present GitLab, Inc.  
 
 rules:
   - id: missing-message-field
