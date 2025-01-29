@@ -1,5 +1,5 @@
 rules:
-  # ruleid: missing-severity-field
+  # ruleid: missing-message-field
   - id: unchecked-subprocess-call
     patterns:
       - pattern: |
@@ -8,14 +8,17 @@ rules:
           $S = subprocess.call(...)
       - pattern-not-inside: |
           subprocess.call(...) == $X
+    severity: WARNING
     fix: subprocess.check_call(...)
-  # ok: missing-severity-field
+  # ok: missing-message-field
   - id: other-rule
     pattern: <div>hello</div>
     languages: [generic]
     severity: INFO
-  # ok: missing-severity-field
-  - severity: ERROR
+    message: ""
+  # ok: missing-message-field
+  - message: ""
     id: other-rule-2
     pattern: <div>hello</div>
     languages: [generic]
+    severity: INFO
