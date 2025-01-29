@@ -1,5 +1,6 @@
 stages:
   - verify
+  - lint
   - test
 
 unique-rule-id:
@@ -11,12 +12,24 @@ unique-rule-id:
     - ci/unique_ids.rb
 
 yamllint-quality:
+  stage: lint
   image: python:3
-  stage: verify
   before_script:
     - pip3 install yamllint
   script:
     - yamllint .
+
+lint-secure-coding-guideline-rules:
+  stage: lint
+  image: returntocorp/semgrep
+  script: |
+    semgrep \
+      --error \
+      --config config/missing-message-field.yaml \
+      --config config/missing-metadata-fields.yaml \
+      --config config/missing-severity-field.yaml \
+      --include secure-coding-guidelines/go/*.yml \
+      --include secure-coding-guidelines/ruby/*.yml
 
 test-semgrep:
   stage: test
