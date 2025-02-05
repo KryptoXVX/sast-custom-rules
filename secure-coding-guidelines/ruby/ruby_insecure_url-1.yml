@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_insecure-url-construction
+    languages: 
+      - ruby
     pattern-either:
       - patterns:
         - pattern: Gitlab::UrlBlocker.validate!(...)

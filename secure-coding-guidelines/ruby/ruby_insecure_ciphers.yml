@@ -1,5 +1,7 @@
 rules:
 - id: "glappsec_insecure-ciphers"
+  languages: 
+    - ruby
   patterns:
   - pattern: $MODULE.$METHOD(...)
   - pattern-either:

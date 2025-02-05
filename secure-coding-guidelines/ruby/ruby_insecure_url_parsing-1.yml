@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_insecure-url-parsing-1
+    languages: 
+      - ruby
     mode: taint
     pattern-sources:
       - patterns:

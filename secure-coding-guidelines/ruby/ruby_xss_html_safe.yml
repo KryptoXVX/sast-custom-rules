@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_dangerous_html_safe
+    languages: 
+      - ruby
     patterns:
       # The way this works is that the first section searches all `.html_safe` usage and then excludes the format string
       # functions that work with the percent operator. Then we have another rule that's dedicated only to them.

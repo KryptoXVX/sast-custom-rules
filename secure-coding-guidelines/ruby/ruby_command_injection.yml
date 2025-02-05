@@ -1,6 +1,8 @@
 rules:
   - id: glappsec_dangerous-exec
     mode: taint
+    languages: 
+      - ruby
     pattern-sources:
       - patterns:
           - pattern: |

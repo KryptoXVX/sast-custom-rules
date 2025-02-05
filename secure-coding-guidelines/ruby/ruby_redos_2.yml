@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_redos_2
+    languages: 
+      - ruby
     patterns:
       - pattern: Regexp.new($B)
       - metavariable-analysis:
