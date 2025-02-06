@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_redos_1
+    languages: 
+      - ruby
     mode: taint
     pattern-sources:
       - patterns:

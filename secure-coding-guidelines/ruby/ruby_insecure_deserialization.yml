@@ -1,6 +1,8 @@
 rules:
   - id: glappsec_bad-deserialization
     mode: taint
+    languages: 
+      - ruby
     pattern-sources:
       - pattern-either:
           - pattern: params

@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_path-traversal
+    languages: 
+      - ruby
     mode: taint
     pattern-sources:
       - patterns:

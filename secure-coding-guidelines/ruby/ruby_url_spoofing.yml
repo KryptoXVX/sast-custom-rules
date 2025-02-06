@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_url-spoofing
+    languages: 
+      - ruby
     mode: taint
     pattern-sources:
       - pattern: params

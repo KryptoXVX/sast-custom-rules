@@ -1,6 +1,8 @@
 rules:
   - id: glappsec_insecure-archive-operation
     mode: taint
+    languages: 
+      - ruby
     pattern-sources:
       - patterns:
         - pattern: Gem::Package::TarReader.new(...)

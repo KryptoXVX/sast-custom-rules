@@ -1,5 +1,7 @@
 rules:
   - id: glappsec_unsafe-http-library-usage
+    languages: 
+      - ruby
     pattern-either:
       - patterns:
         - pattern: $MODULE.$METHOD(...)
