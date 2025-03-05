@@ -11,18 +11,13 @@ rules:
                   $MODULE.parse(..., $ARG, ...)
                   ...
               end
-          - pattern-not-inside: |
-              ...
-              require 'spec_helper'
-              ...
           - focus-metavariable: $ARG
           - metavariable-regex:
               metavariable: $MODULE
               regex: ^(Addressable::URI|URI)$
       - pattern: params
     pattern-sinks:
-      - pattern: Net::HTTP::Get(...)
-      - pattern: Net::HTTP::Post(...)
+      - pattern: Net::HTTP::$METHOD(...)
     message: >
       Detected HTTP request after insecure parsing of URL. 
       Please use Gitlab::HTTP to make outbound HTTP requests as it includes protection against Server-Side Request Forgery (SSRF) vulnerabilities. 
