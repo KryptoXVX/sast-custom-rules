@@ -11,12 +11,12 @@ rules:
     pattern-either:
       - patterns:
           - pattern: |
-              Gitlab::UrlBlocker.validate!(..., schemes: $SCHEMES, ...)
+              Gitlab::HTTP_V2::UrlBlocker.validate!(..., schemes: $SCHEMES, ...)
           - metavariable-regex:
               metavariable: $SCHEMES
               regex: ^(?:\[|%w\[)(?=.*\b(?!http\b|https\b)\w+\b).*\]$
-      - pattern: "Gitlab::UrlBlocker.validate!(..., allow_localhost: true, ...)"
-      - pattern: "Gitlab::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)"
+      - pattern: "Gitlab::HTTP_V2::UrlBlocker.validate!(..., allow_localhost: true, ...)"
+      - pattern: "Gitlab::HTTP_V2::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)"
     metadata:
       vulnerability_class: Server side request forgery
       technology:
