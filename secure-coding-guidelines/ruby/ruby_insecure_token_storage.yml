@@ -1,0 +1,16 @@
+rules:
+  - id: glappsec_insecure-authentication-token-storage
+    patterns:
+      - pattern-either:
+          - pattern: "add_authentication_token_field $FIELD_NAME, ..., insecure: true, ..."
+    message: >
+      An authentication token is being stored in plain text with the usage of 'insecure: true' storage strategy. This may lead to security issues. Consider removing the 'insecure: true' storage strategy and instead use `digest:true` or `encrypted: required` strategies, depending on your use case, to ensure security best practices are followed. See https://docs.gitlab.com/development/token_authenticatable for more information.
+    languages:
+      - ruby
+    severity: ERROR
+    metadata:
+      vulnerability_class: "Insecure Storage of Sensitive Information"
+      confidence: HIGH
+      references:
+        - https://docs.gitlab.com/development/token_authenticatable
+        - https://docs.gitlab.com/development/secure_coding_guidelines/#handling-credentials
