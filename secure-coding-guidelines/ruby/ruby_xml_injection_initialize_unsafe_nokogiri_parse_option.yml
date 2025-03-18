@@ -1,0 +1,34 @@
+rules:
+  - id: glappsec_xml-injection-initialize-unsafe-nokogiri-parse-option
+    mode: taint
+    pattern-sources:
+        - pattern: Nokogiri::XML::ParseOptions::HUGE
+        - pattern: Nokogiri::XML::ParseOptions::NONONET
+        - pattern: Nokogiri::XML::ParseOptions::DTDLOAD
+        - pattern: Nokogiri::XML::ParseOptions::NOENT
+    pattern-sinks:
+        - pattern: Nokogiri::XML::ParseOptions.new(...)
+    message:
+      Potential XML External Entity detected. These Nokogiri parse options are unsafe when parsing untrusted documents. 
+      Ensure that untrusted XML data is properly sanitized or escaped before usage in XML operations. 
+      Consult GitLab's secure coding guidelines for more information
+      https://docs.gitlab.com/development/secure_coding_guidelines/#xml-external-entities
+    metadata:
+      cwe:
+        - "CWE-91: XML Injection (aka Blind XPath Injection)"
+        - "CWE-611: Improper Restriction of XML External Entity Reference"
+      owasp:
+        - A03:2021 - Injection
+      category: security
+      technology:
+        - ruby
+      confidence: HIGH
+      references:
+        - https://owasp.org/Top10/A03_2021-Injection
+        - https://owasp.org/Top10/A03_2021-Injection
+        - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#xml-external-entities
+      vulnerability_class:
+        - XML External Entities
+    severity: ERROR
+    languages:
+      - ruby
