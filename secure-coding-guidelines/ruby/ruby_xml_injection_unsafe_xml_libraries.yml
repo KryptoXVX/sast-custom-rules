@@ -1,0 +1,38 @@
+rules:
+  - id: glappsec_xml-injection-unsafe-xml-libraries
+    pattern-either:
+      - pattern: REXML::Document.new
+      - pattern: REXML::Document.parse_stream
+      - pattern: Ox.parse
+      - pattern: Ox.load
+      - pattern: Ox::Document
+      - pattern: Ox::Element
+      - pattern: Oga.parse
+      - pattern: Oga.parse_xml
+      - pattern: Oga::XML
+      - pattern: XML::Parser.string
+    message: 
+      Potential XML External Entities detected. These XML libraries may be UNSAFE when parsing untrusted documents.
+      Ensure that untrusted XML data is properly sanitized or escaped before usage in XML operations. 
+      In Ruby we prefer to use the NOKOGIRI library.
+      Consult GitLab's secure coding guidelines for more information
+      https://docs.gitlab.com/development/secure_coding_guidelines/#xml-external-entities
+    metadata:
+      cwe:
+        - "CWE-91: XML Injection (aka Blind XPath Injection)"
+        - "CWE-611: Improper Restriction of XML External Entity Reference"
+      owasp:
+        - A03:2021 - Injection
+      category: security
+      technology:
+        - ruby
+      confidence: HIGH
+      references:
+        - https://owasp.org/Top10/A03_2021-Injection
+        - https://owasp.org/Top10/A03_2021-Injection
+        - https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#xml-external-entities
+      vulnerability_class:
+        - XML External Entities
+    severity: ERROR
+    languages:
+      - ruby
