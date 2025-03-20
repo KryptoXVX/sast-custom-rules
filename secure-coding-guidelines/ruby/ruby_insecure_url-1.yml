@@ -4,8 +4,9 @@ rules:
       - ruby
     severity: ERROR
     message: >
-      Insecure usage of Gitlab::UrlBlocker detected.  Please ensure you are
-      using the correct arguments that do not allow for SSRF attacks.  Refer to
+      Potentially insecure usage of Gitlab::UrlBlocker detected.  Please ensure you are
+      using the correct arguments that do not allow for SSRF attacks. If you are using a scheme
+      other than `http(s)`, make sure the URL is sufficiently sanitized. Refer to
       https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#server-side-request-forgery-ssrf
       for more information.
     pattern-either:
