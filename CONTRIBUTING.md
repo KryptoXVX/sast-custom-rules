@@ -2,7 +2,32 @@
 
 To test a new rule you're writing, Semgrep has a really useful "playground" over at https://semgrep.dev/editor. Put your rule there with a bit of code you're trying to match (or not match) and have fun. Of course don't put active GitLab vulnerabilities in there.
 
+## Community Contributions
+
+GitLab team members can contribute via Merge Requests [to the canonical
+repository](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules).
+
+For Community Contributors, we encourage you to use the fork at
+https://gitlab.com/gitlab-community/gitlab-com/gl-security/product-security/appsec/sast-custom-rules.
+There are many benefits to signing up for and using our Contributor
+Platform - see https://contributors.gitlab.com/ for details.
+
+## What to contribute?
+
+AppSec's SAST Custom Rules enforce, among other things, GitLab's
+[Secure Coding Guidelines](https://docs.gitlab.com/development/secure_coding_guidelines/)
+(SCGs). These custom rules are run alongside [GitLab's standard SAST
+scanners](https://docs.gitlab.com/user/application_security/sast/).
+
+Is there a guideline in our SCGs not enforced by SAST or Custom Rules?
+Or not enforced in all the languages used in GitLab projects (Ruby, Go,
+Python, etc)? That's a great place to start!
+
+Is there something not in our SCGs that should be? Please contribute
+both a new Custom Rule and a new SCG ([community fork](https://gitlab.com/gitlab-community/gitlab/-/blob/master/doc/development/secure_coding_guidelines.md?ref_type=heads)).
+
 ## Style guide
+
 1. Make sure the rule ID begins with `glappsec_`.
 1. For rules that enforce [secure coding guidelines](https://docs.gitlab.com/ee/development/secure_coding_guidelines.html), the following fields must be included in the yaml:
 
@@ -18,6 +43,7 @@ To test a new rule you're writing, Semgrep has a really useful "playground" over
   You can find an example of a compliant rule [here](https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules/-/blob/025b2dbe6c8434962c491a9db3e1640d4fc48ec4/secure-coding-guidelines/ruby/ruby_command_injection.yml).
 
 ### Licensing
+
 If you copy any new rules from the [Semgrep registry](https://semgrep.dev/r), they should include the license at the top of the rule, like so:
 ```
 // License: Semgrep Rules License v. 1.0 (https://semgrep.dev/legal/rules-license/)
