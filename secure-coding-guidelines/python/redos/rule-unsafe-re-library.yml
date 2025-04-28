@@ -1,0 +1,22 @@
+rules:
+  - id: python_redos_rule-unsafe-re-library
+    patterns:
+      - pattern-either:
+          - pattern: re.$FUNC(...)
+          - pattern: regex.$FUNC(...)
+      - pattern-not: re.$FUNC(..., timeout=$TIMEOUT,...)
+      - pattern-not: re.$FUNC(..., timeout=$TIMEOUT)
+      - pattern-not: regex.$FUNC(..., timeout=$TIMEOUT,...)
+      - pattern-not: regex.$FUNC(..., timeout=$TIMEOUT)
+    languages:
+      - python
+    severity: WARNING
+    message: "`re` and `regex` are unsafe libraries that could allow ReDoS. Provide
+      a timeout argument or switch to the `re2` python library"
+    metadata:
+      cwe: "CWE-1333"
+      category: "security"
+      shortDescription: "Catches using re or regex library, (vulnerable to REDOS) without timeout. re2 library does not need timeout because it is already secure"
+      security-severity: "MEDIUM"
+      references: https://docs.gitlab.com/development/secure_coding_guidelines/#regular-expressions-guidelines
+        https://cwe.mitre.org/data/definitions/1333.html
