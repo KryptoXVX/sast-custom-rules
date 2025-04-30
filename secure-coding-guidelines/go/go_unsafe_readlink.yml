@@ -1,0 +1,16 @@
+rules:
+  - id: glappsec_unsafe_readlink
+    severity: WARNING
+    message: "Use of os.Readlink detected. Ensure symlink resolution is safe and restricted to trusted paths.
+      Recommend safeopen.ReadlinkBeneath for improved control."
+    pattern: os.Readlink($X)
+    metadata:
+      category: security
+      vulnerability_class: path traversal
+      confidence: HIGH
+      references:
+        - https://pkg.go.dev/os#Readlink
+        - https://bughunters.google.com/blog/4925068200771584/the-family-of-safe-golang-libraries-is-growing
+    languages:
+      - go
+    

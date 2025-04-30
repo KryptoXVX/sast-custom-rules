@@ -1,0 +1,16 @@
+rules:
+ - id: glappsec_unsafe_writefile
+   severity: WARNING
+   message: "Use of os.WriteFile detected. It is recommended to use safeopen.WriteFileBeneath to enforce secure path handling."
+   pattern: os.WriteFile($X, $DATA, $MODE)
+   metadata:
+     category: security
+     vulnerability_class: path traversal
+     confidence: HIGH
+     references:
+        - https://pkg.go.dev/os#WriteFile
+        - https://bughunters.google.com/blog/4925068200771584/the-family-of-safe-golang-libraries-is-growing
+   languages:
+      - go
+    
+    

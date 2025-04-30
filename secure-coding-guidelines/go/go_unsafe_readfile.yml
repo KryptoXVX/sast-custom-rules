@@ -1,0 +1,14 @@
+rules:
+  - id: glappsec_unsafe_readfile
+    severity: WARNING
+    message: "Use of os.ReadFile detected. Recommend using safeopen.ReadFileBeneath for better security and path validation."
+    pattern: os.ReadFile($X)
+    metadata:
+      category: security
+      vulnerability_class: path traversal
+      confidence: HIGH
+      references:
+        - https://pkg.go.dev/os#ReadFile
+        - https://bughunters.google.com/blog/4925068200771584/the-family-of-safe-golang-libraries-is-growing
+    languages:
+      - go
