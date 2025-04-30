@@ -1,0 +1,14 @@
+rules:
+  - id: glappsec_unsafe-open-go
+    severity: WARNING
+    message: "Use of os.Open detected. It is recommended to use safeopen.OpenBeneath for secure file handling. Please follow GitLab's Secure Coding Guidelines."
+    pattern: os.Open($X)
+    metadata:
+      category: security
+      vulnerability_class: path traversal
+      confidence: HIGH
+      references:
+        - https://pkg.go.dev/os#Open
+        - https://bughunters.google.com/blog/4925068200771584/the-family-of-safe-golang-libraries-is-growing 
+    languages:
+      - go  
