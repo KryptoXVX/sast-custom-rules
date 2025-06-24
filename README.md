@@ -2,7 +2,10 @@
 
 Centralized repository for SAST custom rules.
 
-These rules detect code that is likely to lead to a vulnerability and where an AppSec review would be important. They also enforce secure coding standards.
+These rules detect code that is likely to lead to a vulnerability and where an AppSec review would be important. They also enforce our [secure coding guidelines](https://docs.gitlab.com/development/secure_coding_guidelines/).
+
+- Canonical Repository: https://gitlab.com/gitlab-com/gl-security/product-security/appsec/sast-custom-rules
+- Community Fork: https://gitlab.com/gitlab-community/gitlab-com/gl-security/product-security/appsec/sast-custom-rules
 
 ## FAQ
 
