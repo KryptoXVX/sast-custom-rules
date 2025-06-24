@@ -2,26 +2,25 @@ rules:
   - id: glappsec_insecure-url-construction
     languages:
       - ruby
+    severity: ERROR
+    message: >
+      Potentially insecure usage of Gitlab::UrlBlocker detected.  Please ensure you are
+      using the correct arguments that do not allow for SSRF attacks. If you are using a scheme
+      other than `http(s)`, make sure the URL is sufficiently sanitized. Refer to
+      https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#server-side-request-forgery-ssrf
+      for more information.
     pattern-either:
       - patterns:
-          - pattern: Gitlab::UrlBlocker.validate!(...)
-          - pattern-not: |
-              Gitlab::UrlBlocker.validate!(..., schemes: [...], ...)
-          - pattern-not: |
-              Gitlab::UrlBlocker.validate!(..., schemes: %w[...], ...)
-      - pattern-either:
           - pattern: |
-              Gitlab::UrlBlocker.validate!(..., allow_localhost: true, ...)
-          - pattern: |
-              Gitlab::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)
-    message: >
-      Insecure usage of Gitlab::UrlBlocker detected. 
-      Please ensure you are using the correct arguments that do not allow for SSRF attacks. 
-      Refer to https://docs.gitlab.com/ee/development/secure_coding_guidelines.html#server-side-request-forgery-ssrf for more information.
+              Gitlab::HTTP_V2::UrlBlocker.validate!(..., schemes: $SCHEMES, ...)
+          - metavariable-regex:
+              metavariable: $SCHEMES
+              regex: ^(?:\[|%w\[)(?=.*\b(?!http\b|https\b)\w+\b).*\]$
+      - pattern: "Gitlab::HTTP_V2::UrlBlocker.validate!(..., allow_localhost: true, ...)"
+      - pattern: "Gitlab::HTTP_V2::UrlBlocker.validate!(..., dns_rebind_protection: false, ...)"
     metadata:
-      vulnerability_class: "Server side request forgery"
+      vulnerability_class: Server side request forgery
       technology:
         - ruby
         - rails
       confidence: HIGH
-    severity: WARNING
